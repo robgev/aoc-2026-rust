@@ -1,15 +1,10 @@
-use std::usize;
+use std::str::FromStr;
 
-pub fn to_num(num_str: &str) -> i32 {
-    let num: i32 = num_str.trim().parse().unwrap();
-
-    num
-}
-
-pub fn to_u_num(num_str: &str) -> usize {
-    let num: usize = num_str.trim().parse().unwrap();
-
-    num
+pub fn to_num<T>(num_str: &str) -> T
+where
+    T: FromStr,
+{
+    num_str.trim().parse().ok().unwrap()
 }
 
 pub fn find_start_loc(map: &Vec<Vec<char>>, symbol: char) -> (i32, i32) {
@@ -46,7 +41,6 @@ pub fn num_of_digits(num: usize) -> usize {
         rest /= 10;
         count += 1;
     }
-
     count
 }
 

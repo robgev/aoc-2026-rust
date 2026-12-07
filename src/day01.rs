@@ -1,4 +1,4 @@
-use crate::utils::to_u_num;
+use crate::utils::to_num;
 use std::{
     collections::{BinaryHeap, HashMap},
     fs,
@@ -9,7 +9,7 @@ fn solve_part_1() {
     let mut counts: HashMap<usize, i32> = HashMap::new();
 
     contents.lines().for_each(|line| {
-        *counts.entry(to_u_num(line)).or_default() += 1;
+        *counts.entry(to_num(line)).or_default() += 1;
     });
 
     let mut sorted_counts = counts.keys().collect::<Vec<&usize>>();
@@ -24,7 +24,7 @@ fn solve_part_2() {
     let mut counts: HashMap<usize, i32> = HashMap::new();
 
     contents.lines().for_each(|line| {
-        *counts.entry(to_u_num(line)).or_default() += 1;
+        *counts.entry(to_num(line)).or_default() += 1;
     });
 
     let mut sorted_counts = counts.keys().collect::<Vec<&usize>>();
